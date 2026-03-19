@@ -15,7 +15,7 @@ Before using this plugin, you need an Axon vault:
 5. **Copy your credentials**:
    - `vaultAddress` - your deployed vault address
    - `botPrivateKey` - the bot's private key (the one registered in step 3)
-   - `chainId` - 8453 (Base), 42161 (Arbitrum), or 84532 (Base Sepolia for testing)
+   - `chainId` - `Chain.Base` (8453), `Chain.Arbitrum` (42161), or `Chain.BaseSepolia` (84532) for testing — `import { Chain } from '@axonfi/sdk'`
 
 Your bot signs payment intents. It never holds funds, never pays gas, and can only spend within the limits you set. If the bot key is compromised, the attacker is capped by `maxPerTxAmount` and can only send to whitelisted destinations.
 
@@ -31,11 +31,12 @@ npm install @axonfi/plugin-vercel-ai @axonfi/sdk ai zod
 import { generateText } from 'ai';
 import { openai } from '@ai-sdk/openai';
 import { createAxonTools } from '@axonfi/plugin-vercel-ai';
+import { Chain } from '@axonfi/sdk';
 
 const tools = createAxonTools({
   botPrivateKey: process.env.BOT_PRIVATE_KEY as `0x${string}`,
   vaultAddress: process.env.VAULT_ADDRESS as `0x${string}`,
-  chainId: 8453, // Base
+  chainId: Chain.Base,
 });
 
 const { text } = await generateText({
@@ -126,10 +127,12 @@ Get total vault USD value with a breakdown by token.
 ## Configuration
 
 ```ts
+import { Chain } from '@axonfi/sdk';
+
 createAxonTools({
   botPrivateKey: '0x...',   // Bot's private key (signs EIP-712 intents)
   vaultAddress: '0x...',    // Axon vault contract address
-  chainId: 8453,            // 8453 = Base, 42161 = Arbitrum
+  chainId: Chain.Base,      // Chain.Base, Chain.Arbitrum, Chain.BaseSepolia
   relayerUrl: '...',        // Optional, defaults to https://relay.axonfi.xyz
 });
 ```
